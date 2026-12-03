@@ -2,7 +2,7 @@
 agp = "9.5.3"
 desugar = "2.1.5"
 dependencyAnalysis = "3.21.0"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 lint = "32.5.3"
 detekt = "2.0.0-alpha.6"
 kover = "0.9.11"
