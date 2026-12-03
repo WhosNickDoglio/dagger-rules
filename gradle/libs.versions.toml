@@ -9,7 +9,7 @@ kover = "0.9.11"
 jdk = "26"
 jdkTarget = "17"
 sort = "0.21.0"
-dagger = "2.60.1"
+dagger = "2.61"
 
 [plugins]
 auto = { id = "com.fueledbycaffeine.autoservice", version = "0.1.5" }
