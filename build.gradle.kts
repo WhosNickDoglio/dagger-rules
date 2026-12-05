@@ -1,13 +1,6 @@
 // Copyright (C) 2026 Nicholas Doglio
 // SPDX-License-Identifier: MIT
 
-buildscript {
-    dependencies {
-        // https://github.com/autonomousapps/dependency-analysis-gradle-plugin/issues/1661
-        classpath(libs.kotlin.metadata)
-    }
-}
-
 plugins {
     alias(libs.plugins.detekt)
     alias(libs.plugins.dependencyAnalysis)
