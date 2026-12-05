@@ -46,8 +46,8 @@ internal class EntryPointMustBeAnInterfaceDetector : Detector(), SourceCodeScann
                                         .name("Make ${entryPoint.javaPsi.name} an interface")
                                         .pattern(oldClassPattern.toString())
                                         .with("interface")
-                                        .build()
-                                )
+                                        .build(),
+                                ),
                         )
                     }
                 }

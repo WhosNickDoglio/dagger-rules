@@ -41,12 +41,23 @@ jobs:
         uses: danger/kotlin@672772457f8d6e76344bb111ce3a88341cbc4881 # 1.3.4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  Kempt:
+    runs-on: ubuntu-latest
+    needs: [ Build ]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          encryption_key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+      - uses: ZacSweers/kempt@527cfedb040b4835e671730802673d9ac415e76e # main
+        with:
+          cache: true
   Lint:
     runs-on: ubuntu-latest
     needs: [ Build ]
     strategy:
       matrix:
-        command: [ detektMain, detektTest, ktfmtCheck, lint, checkSortDependencies ]
+        command: [ detektMain, detektTest, lint ]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup

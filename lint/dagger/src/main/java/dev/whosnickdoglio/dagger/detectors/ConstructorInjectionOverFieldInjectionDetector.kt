@@ -61,7 +61,7 @@ internal class ConstructorInjectionOverFieldInjectionDetector : Detector(), Sour
                                 scope = annotatedElement,
                                 location = context.getLocation(annotatedElement),
                                 message = ISSUE.getExplanation(TextFormat.TEXT),
-                            )
+                            ),
                         )
                     }
                 }

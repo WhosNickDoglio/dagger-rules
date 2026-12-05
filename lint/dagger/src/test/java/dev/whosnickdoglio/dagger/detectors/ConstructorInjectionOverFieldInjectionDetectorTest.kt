@@ -25,7 +25,7 @@ class ConstructorInjectionOverFieldInjectionDetectorTest {
 
                 class ${component.className}
 
-                """
+                """,
                     )
                     .indented(),
                 TestFiles.kotlin(
@@ -35,7 +35,7 @@ class ConstructorInjectionOverFieldInjectionDetectorTest {
                 import ${component.classImport}
 
                 class AndroidX${component.className}: ${component.className}
-                    """
+                    """,
                     )
                     .indented(),
                 TestFiles.kotlin(
@@ -52,7 +52,7 @@ class ConstructorInjectionOverFieldInjectionDetectorTest {
             @Inject lateinit var something: Something
 
             }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -73,7 +73,7 @@ class ConstructorInjectionOverFieldInjectionDetectorTest {
 
                 class ${component.className} {}
 
-                """
+                """,
                     )
                     .indented(),
                 TestFiles.java(
@@ -83,7 +83,7 @@ class ConstructorInjectionOverFieldInjectionDetectorTest {
                 import ${component.classImport};
 
                 class AndroidX${component.className} extends ${component.className} {}
-                    """
+                    """,
                     )
                     .indented(),
                 TestFiles.java(
@@ -100,7 +100,7 @@ class ConstructorInjectionOverFieldInjectionDetectorTest {
             @Inject Something something;
 
             }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -128,7 +128,7 @@ class ConstructorInjectionOverFieldInjectionDetectorTest {
             @Inject lateinit var something: Something
 
             }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -142,7 +142,7 @@ class ConstructorInjectionOverFieldInjectionDetectorTest {
                     @Inject lateinit var something: Something
                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     0 errors, 1 warnings
-                """
+                """,
             )
             .expectWarningCount(1)
     }
@@ -165,7 +165,7 @@ class ConstructorInjectionOverFieldInjectionDetectorTest {
             @Inject Something something;
 
             }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -179,7 +179,7 @@ class ConstructorInjectionOverFieldInjectionDetectorTest {
                     @Inject Something something;
                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     0 errors, 1 warnings
-                """
+                """,
             )
             .expectWarningCount(1)
     }

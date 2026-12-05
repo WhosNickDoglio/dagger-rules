@@ -18,7 +18,7 @@ class MissingHiltAndroidAppAnnotationDetectorTest {
                         """
                     package android.app
                     class Application
-                """
+                """,
                     )
                     .indented(),
                 TestFiles.java(
@@ -26,7 +26,7 @@ class MissingHiltAndroidAppAnnotationDetectorTest {
                 import android.app.Application;
 
                 class MyApplication extends Application {}
-            """
+            """,
                     )
                     .indented(),
             )
@@ -38,7 +38,7 @@ class MissingHiltAndroidAppAnnotationDetectorTest {
                     class MyApplication extends Application {}
                           ~~~~~~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -46,7 +46,7 @@ class MissingHiltAndroidAppAnnotationDetectorTest {
                     Autofix for src/MyApplication.java line 3: Add HiltAndroidApp annotation:
                     @@ -3 +3
                     + @dagger.hilt.android.HiltAndroidApp
-                """
+                """,
             )
     }
 
@@ -59,7 +59,7 @@ class MissingHiltAndroidAppAnnotationDetectorTest {
                         """
                     package android.app
                     class Application
-                """
+                """,
                     )
                     .indented(),
                 TestFiles.java(
@@ -69,7 +69,7 @@ class MissingHiltAndroidAppAnnotationDetectorTest {
 
                 @${HILT_ANDROID_APP.substringAfterLast(".")}
                 class MyApplication extends Application {}
-            """
+            """,
                     )
                     .indented(),
             )
@@ -88,7 +88,7 @@ class MissingHiltAndroidAppAnnotationDetectorTest {
                         """
                     package android.app
                     class Application
-                """
+                """,
                     )
                     .indented(),
                 TestFiles.kotlin(
@@ -96,7 +96,7 @@ class MissingHiltAndroidAppAnnotationDetectorTest {
                 import android.app.Application
 
                 class MyApplication : Application
-            """
+            """,
                     )
                     .indented(),
             )
@@ -108,7 +108,7 @@ class MissingHiltAndroidAppAnnotationDetectorTest {
                     class MyApplication : Application
                           ~~~~~~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -116,7 +116,7 @@ class MissingHiltAndroidAppAnnotationDetectorTest {
                     Autofix for src/MyApplication.kt line 3: Add HiltAndroidApp annotation:
                     @@ -3 +3
                     + @dagger.hilt.android.HiltAndroidApp
-                """
+                """,
             )
     }
 
@@ -129,7 +129,7 @@ class MissingHiltAndroidAppAnnotationDetectorTest {
                         """
                     package android.app
                     class Application
-                """
+                """,
                     )
                     .indented(),
                 TestFiles.kotlin(
@@ -139,7 +139,7 @@ class MissingHiltAndroidAppAnnotationDetectorTest {
 
                 @${HILT_ANDROID_APP.substringAfterLast(".")}
                 class MyApplication : Application
-            """
+            """,
                     )
                     .indented(),
             )

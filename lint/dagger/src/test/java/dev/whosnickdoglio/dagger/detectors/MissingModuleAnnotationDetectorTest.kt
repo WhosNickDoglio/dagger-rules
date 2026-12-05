@@ -16,7 +16,7 @@ class MissingModuleAnnotationDetectorTest {
 
                     interface CoffeeMaker
                     class CoffeeMakerImpl: CoffeeMaker
-                    """
+                    """,
             )
             .indented()
 
@@ -39,7 +39,7 @@ class MissingModuleAnnotationDetectorTest {
                         @Provides
                         fun doSomethingElse(): String = "World"
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -53,7 +53,7 @@ class MissingModuleAnnotationDetectorTest {
                      class MyModule {
                            ~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -61,7 +61,7 @@ class MissingModuleAnnotationDetectorTest {
                     Autofix for src/com/test/android/MyModule.kt line 5: Add @Module annotation:
                     @@ -5 +5
                     +  @dagger.Module
-                """
+                """,
             )
     }
 
@@ -86,7 +86,7 @@ class MissingModuleAnnotationDetectorTest {
                         @Provides
                         fun doSomethingElse(): String = "World"
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -116,7 +116,7 @@ class MissingModuleAnnotationDetectorTest {
                         @Binds
                         fun bindCoffee(impl: CoffeeMakerImpl): CoffeeMaker
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -130,7 +130,7 @@ class MissingModuleAnnotationDetectorTest {
                      interface MyModule {
                                ~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -138,7 +138,7 @@ class MissingModuleAnnotationDetectorTest {
                     Autofix for src/com/test/android/MyModule.kt line 5: Add @Module annotation:
                     @@ -5 +5
                     +  @dagger.Module
-                """
+                """,
             )
     }
 
@@ -164,7 +164,7 @@ class MissingModuleAnnotationDetectorTest {
                         @Binds
                         fun bindCoffee(impl: CoffeeMakerImpl): CoffeeMaker
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -182,7 +182,7 @@ class MissingModuleAnnotationDetectorTest {
                         """
                  interface PizzaMaker
                  class PizzaMakerImpl
-                """
+                """,
                     )
                     .indented(),
                 TestFiles.kotlin(
@@ -204,7 +204,7 @@ class MissingModuleAnnotationDetectorTest {
                             @Provides fun provideMyThing(): String = "Hello World"
                         }
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -218,7 +218,7 @@ class MissingModuleAnnotationDetectorTest {
                      interface MyModule {
                                ~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -226,7 +226,7 @@ class MissingModuleAnnotationDetectorTest {
                     Autofix for src/com/test/android/MyModule.kt line 6: Add @Module annotation:
                     @@ -6 +6
                     +  @dagger.Module
-                """
+                """,
             )
     }
 
@@ -257,7 +257,7 @@ class MissingModuleAnnotationDetectorTest {
                             @Provides fun provideMyThing(): String = "Hello World"
                         }
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -289,7 +289,7 @@ class MissingModuleAnnotationDetectorTest {
                             return false;
                         }
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -303,7 +303,7 @@ class MissingModuleAnnotationDetectorTest {
                      class MyModule {
                            ~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -311,7 +311,7 @@ class MissingModuleAnnotationDetectorTest {
                     Autofix for src/com/test/android/MyModule.java line 5: Add @Module annotation:
                     @@ -5 +5
                     +  @dagger.Module
-                """
+                """,
             )
     }
 
@@ -340,7 +340,7 @@ class MissingModuleAnnotationDetectorTest {
                             return false;
                         }
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -370,7 +370,7 @@ class MissingModuleAnnotationDetectorTest {
                         @Binds
                         CoffeeMaker coffee(CoffeeMakerImpl impl);
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -384,7 +384,7 @@ class MissingModuleAnnotationDetectorTest {
                      interface MyModule {
                                ~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -392,7 +392,7 @@ class MissingModuleAnnotationDetectorTest {
                     Autofix for src/com/test/android/MyModule.java line 5: Add @Module annotation:
                     @@ -5 +5
                     +  @dagger.Module
-                """
+                """,
             )
     }
 
@@ -418,7 +418,7 @@ class MissingModuleAnnotationDetectorTest {
                         @Binds
                         CoffeeMaker coffee(CoffeeMakerImpl impl);
                 }
-                """
+                """,
                     )
                     .indented(),
             )

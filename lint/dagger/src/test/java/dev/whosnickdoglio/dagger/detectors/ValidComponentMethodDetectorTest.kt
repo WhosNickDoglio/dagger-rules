@@ -40,7 +40,7 @@ class ValidComponentMethodDetectorTest {
                  interface AppComponent {
                      fun myThing(): String
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -66,7 +66,7 @@ class ValidComponentMethodDetectorTest {
                  interface MyModule {
                         String myString();
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -93,7 +93,7 @@ class ValidComponentMethodDetectorTest {
                      fun inject(target: String)
                      fun inject(target: String): String
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -120,7 +120,7 @@ class ValidComponentMethodDetectorTest {
                      void inject(String target);
                      String inject(String target);
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -147,7 +147,7 @@ class ValidComponentMethodDetectorTest {
                      fun injectWithTwoParams(target: String, otherTarget: Int)
                      fun injectWithReturnType(target: String): Int
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -157,20 +157,20 @@ class ValidComponentMethodDetectorTest {
                 """
                     src/com/test/android/AppComponent.kt:7: Error: Methods in a interface annotated with @${
                     component.substringAfterLast(
-                        "."
+                        ".",
                     )
                 } either need to take a single parameter with no return type (member injection methods) or take no parameters and return a injected or provided type (provision methods), anything else will create a compile time error.See https://whosnickdoglio.dev/dagger-rules/rules/#valid-component-methods for more information. [ValidComponentMethod]
                          fun injectWithTwoParams(target: String, otherTarget: Int)
                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     src/com/test/android/AppComponent.kt:8: Error: Methods in a interface annotated with @${
                     component.substringAfterLast(
-                        "."
+                        ".",
                     )
                 } either need to take a single parameter with no return type (member injection methods) or take no parameters and return a injected or provided type (provision methods), anything else will create a compile time error.See https://whosnickdoglio.dev/dagger-rules/rules/#valid-component-methods for more information. [ValidComponentMethod]
                          fun injectWithReturnType(target: String): Int
                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     2 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(2)
     }
@@ -192,7 +192,7 @@ class ValidComponentMethodDetectorTest {
                      void injectWithTwoParams(String target, Int otherTarget);
                      String injectWithReturnType(Boolean target);
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -202,20 +202,20 @@ class ValidComponentMethodDetectorTest {
                 """
                     src/com/test/android/AppComponent.java:7: Error: Methods in a interface annotated with @${
                     component.substringAfterLast(
-                        "."
+                        ".",
                     )
                 } either need to take a single parameter with no return type (member injection methods) or take no parameters and return a injected or provided type (provision methods), anything else will create a compile time error.See https://whosnickdoglio.dev/dagger-rules/rules/#valid-component-methods for more information. [ValidComponentMethod]
                          void injectWithTwoParams(String target, Int otherTarget);
                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     src/com/test/android/AppComponent.java:8: Error: Methods in a interface annotated with @${
                     component.substringAfterLast(
-                        "."
+                        ".",
                     )
                 } either need to take a single parameter with no return type (member injection methods) or take no parameters and return a injected or provided type (provision methods), anything else will create a compile time error.See https://whosnickdoglio.dev/dagger-rules/rules/#valid-component-methods for more information. [ValidComponentMethod]
                          String injectWithReturnType(Boolean target);
                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     2 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(2)
     }
@@ -237,7 +237,7 @@ class ValidComponentMethodDetectorTest {
                      fun myThingWithParameter(otherThing: String): Int
                      fun myThingWithNoReturnType()
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -247,20 +247,20 @@ class ValidComponentMethodDetectorTest {
                 """
                     src/com/test/android/AppComponent.kt:7: Error: Methods in a interface annotated with @${
                     component.substringAfterLast(
-                        "."
+                        ".",
                     )
                 } either need to take a single parameter with no return type (member injection methods) or take no parameters and return a injected or provided type (provision methods), anything else will create a compile time error.See https://whosnickdoglio.dev/dagger-rules/rules/#valid-component-methods for more information. [ValidComponentMethod]
                          fun myThingWithParameter(otherThing: String): Int
                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     src/com/test/android/AppComponent.kt:8: Error: Methods in a interface annotated with @${
                     component.substringAfterLast(
-                        "."
+                        ".",
                     )
                 } either need to take a single parameter with no return type (member injection methods) or take no parameters and return a injected or provided type (provision methods), anything else will create a compile time error.See https://whosnickdoglio.dev/dagger-rules/rules/#valid-component-methods for more information. [ValidComponentMethod]
                          fun myThingWithNoReturnType()
                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     2 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(2)
     }
@@ -282,7 +282,7 @@ class ValidComponentMethodDetectorTest {
                      boolean myThingWithParameter(String otherThing);
                      void myThingWithNoReturnType();
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -292,20 +292,20 @@ class ValidComponentMethodDetectorTest {
                 """
                     src/com/test/android/AppComponent.java:7: Error: Methods in a interface annotated with @${
                     component.substringAfterLast(
-                        "."
+                        ".",
                     )
                 } either need to take a single parameter with no return type (member injection methods) or take no parameters and return a injected or provided type (provision methods), anything else will create a compile time error.See https://whosnickdoglio.dev/dagger-rules/rules/#valid-component-methods for more information. [ValidComponentMethod]
                          boolean myThingWithParameter(String otherThing);
                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     src/com/test/android/AppComponent.java:8: Error: Methods in a interface annotated with @${
                     component.substringAfterLast(
-                        "."
+                        ".",
                     )
                 } either need to take a single parameter with no return type (member injection methods) or take no parameters and return a injected or provided type (provision methods), anything else will create a compile time error.See https://whosnickdoglio.dev/dagger-rules/rules/#valid-component-methods for more information. [ValidComponentMethod]
                          void myThingWithNoReturnType();
                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     2 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(2)
     }

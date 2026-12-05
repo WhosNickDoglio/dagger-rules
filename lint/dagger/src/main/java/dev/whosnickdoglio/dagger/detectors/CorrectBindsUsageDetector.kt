@@ -40,7 +40,7 @@ internal class CorrectBindsUsageDetector : Detector(), SourceCodeScanner {
                                 scope = bindsMethod,
                                 location = context.getLocation(bindsMethod),
                                 message = ISSUE_BINDS_ABSTRACT.getExplanation(TextFormat.TEXT),
-                            )
+                            ),
                         )
                     }
 
@@ -54,7 +54,7 @@ internal class CorrectBindsUsageDetector : Detector(), SourceCodeScanner {
                                 scope = bindsMethod,
                                 location = context.getLocation(bindsMethod),
                                 message = ISSUE_CORRECT_RETURN_TYPE.getExplanation(TextFormat.TEXT),
-                            )
+                            ),
                         )
                     }
                 }

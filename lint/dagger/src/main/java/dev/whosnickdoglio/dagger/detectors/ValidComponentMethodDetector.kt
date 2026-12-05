@@ -49,7 +49,7 @@ internal class ValidComponentMethodDetector : Detector(), SourceCodeScanner {
                                 Incident()
                                     .issue(ISSUE)
                                     .location(context.getLocation(method))
-                                    .message(message(node.qualifiedName?.substringAfterLast(".")))
+                                    .message(message(node.qualifiedName?.substringAfterLast("."))),
                             )
                         }
                     }

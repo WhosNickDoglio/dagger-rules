@@ -16,7 +16,7 @@ import org.junit.runner.RunWith
 class ScopedWithoutInjectAnnotationDetectorTest {
     @Test
     fun `kotlin scoped class without inject annotation triggers error message`(
-        @TestParameter scopeFile: ScopeTestFile
+        @TestParameter scopeFile: ScopeTestFile,
     ) {
         TestLintTask.lint()
             .files(javaxAnnotations, scopeFile.file, TestFiles.kotlin("@MyScope class MyClass"))
@@ -28,7 +28,7 @@ class ScopedWithoutInjectAnnotationDetectorTest {
                     @MyScope class MyClass
                     ~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -37,13 +37,13 @@ class ScopedWithoutInjectAnnotationDetectorTest {
                     @@ -1 +1
                     - @MyScope class MyClass
                     +  class MyClass
-                """
+                """,
             )
     }
 
     @Test
     fun `java scoped class without inject annotation triggers error message`(
-        @TestParameter scopeFile: ScopeTestFile
+        @TestParameter scopeFile: ScopeTestFile,
     ) {
         TestLintTask.lint()
             .files(javaxAnnotations, scopeFile.file, TestFiles.java("@MyScope class MyClass {}"))
@@ -55,7 +55,7 @@ class ScopedWithoutInjectAnnotationDetectorTest {
                     @MyScope class MyClass {}
                     ~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectFixDiffs(
                 """
@@ -63,13 +63,13 @@ class ScopedWithoutInjectAnnotationDetectorTest {
                     @@ -1 +1
                     - @MyScope class MyClass {}
                     +  class MyClass {}
-                """
+                """,
             )
     }
 
     @Test
     fun `kotlin scoped class with inject annotation does not trigger error message`(
-        @TestParameter scopeFile: ScopeTestFile
+        @TestParameter scopeFile: ScopeTestFile,
     ) {
         TestLintTask.lint()
             .files(
@@ -80,7 +80,7 @@ class ScopedWithoutInjectAnnotationDetectorTest {
                 import javax.inject.Inject
 
                 @MyScope class MyClass @Inject constructor()
-                    """
+                    """,
                 ),
             )
             .issues(ScopedWithoutInjectAnnotationDetector.ISSUE)
@@ -91,7 +91,7 @@ class ScopedWithoutInjectAnnotationDetectorTest {
 
     @Test
     fun `java scoped class with inject annotation does not trigger error message`(
-        @TestParameter scopeFile: ScopeTestFile
+        @TestParameter scopeFile: ScopeTestFile,
     ) {
         TestLintTask.lint()
             .files(
@@ -105,7 +105,7 @@ class ScopedWithoutInjectAnnotationDetectorTest {
 
                         @Inject public MyClass() {}
                     }
-                """
+                """,
                 ),
             )
             .issues(ScopedWithoutInjectAnnotationDetector.ISSUE)
@@ -123,7 +123,7 @@ class ScopedWithoutInjectAnnotationDetectorTest {
                     import javax.inject.Inject
 
                     class MyClass @Inject constructor()
-                """
+                """,
                 ),
             )
             .issues(ScopedWithoutInjectAnnotationDetector.ISSUE)
@@ -144,7 +144,7 @@ class ScopedWithoutInjectAnnotationDetectorTest {
 
                         @Inject public MyClass() {}
                     }
-                """
+                """,
                 ),
             )
             .issues(ScopedWithoutInjectAnnotationDetector.ISSUE)
@@ -173,7 +173,7 @@ class ScopedWithoutInjectAnnotationDetectorTest {
 
     @Test
     fun `kotlin @Component definition with a scope does not show an error message`(
-        @TestParameter scopeFile: ScopeTestFile
+        @TestParameter scopeFile: ScopeTestFile,
     ) {
         TestLintTask.lint()
             .files(
@@ -185,7 +185,7 @@ class ScopedWithoutInjectAnnotationDetectorTest {
                 import dagger.Component
 
                 @MyScope @Component interface MyComponent
-            """
+            """,
                 ),
             )
             .issues(ScopedWithoutInjectAnnotationDetector.ISSUE)
@@ -196,7 +196,7 @@ class ScopedWithoutInjectAnnotationDetectorTest {
 
     @Test
     fun `java @Component definition with a scope does not show an error message`(
-        @TestParameter scopeFile: ScopeTestFile
+        @TestParameter scopeFile: ScopeTestFile,
     ) {
         TestLintTask.lint()
             .files(
@@ -208,7 +208,7 @@ class ScopedWithoutInjectAnnotationDetectorTest {
                 import dagger.Component;
 
                 @MyScope @Component interface MyComponent {}
-            """
+            """,
                 ),
             )
             .issues(ScopedWithoutInjectAnnotationDetector.ISSUE)
@@ -225,8 +225,8 @@ enum class ScopeTestFile(val file: TestFile) {
             """
         import javax.inject.Scope
         @Scope annotation class MyScope
-        """
-        )
+        """,
+        ),
     ),
     JAVA(
         TestFiles.java(
@@ -235,7 +235,7 @@ enum class ScopeTestFile(val file: TestFile) {
 
         @Scope
         public @interface MyScope {}
-        """
-        )
+        """,
+        ),
     ),
 }

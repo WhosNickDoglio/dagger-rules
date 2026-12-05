@@ -58,12 +58,12 @@ internal class MissingAndroidEntryPointDetector : Detector(), SourceCodeScanner 
                                 .fix(
                                     fix()
                                         .name(
-                                            "Add ${ANDROID_ENTRY_POINT.substringAfterLast(".")} annotation"
+                                            "Add ${ANDROID_ENTRY_POINT.substringAfterLast(".")} annotation",
                                         )
                                         .annotate(ANDROID_ENTRY_POINT, context, node.sourcePsi)
                                         .autoFix(robot = true, independent = true)
-                                        .build()
-                                )
+                                        .build(),
+                                ),
                         )
                     }
                 }

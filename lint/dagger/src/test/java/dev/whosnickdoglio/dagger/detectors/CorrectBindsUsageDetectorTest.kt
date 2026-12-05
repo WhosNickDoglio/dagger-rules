@@ -14,7 +14,7 @@ class CorrectBindsUsageDetectorTest {
                     interface PizzaMaker
                     class PizzaMakerImpl: PizzaMaker
                     class NotAPizzaMaker
-                    """
+                    """,
             )
             .indented()
 
@@ -24,7 +24,7 @@ class CorrectBindsUsageDetectorTest {
                 interface Repository
                 class InMemoryRepository : Repository
                 class NotARepository
-                """
+                """,
         )
 
     @Test
@@ -46,7 +46,7 @@ class CorrectBindsUsageDetectorTest {
 
                         @Binds Repository bindsRepository(InMemoryRepository impl);
                     }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -75,7 +75,7 @@ class CorrectBindsUsageDetectorTest {
 
                         @Binds Repository bindsRepository(NotARepository impl);
                     }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -94,7 +94,7 @@ class CorrectBindsUsageDetectorTest {
                         @Binds Repository bindsRepository(NotARepository impl);
                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     2 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(2)
     }
@@ -116,7 +116,7 @@ class CorrectBindsUsageDetectorTest {
 
                         @Binds fun bindsRepository(impl: InMemoryRepository): Repository
                     }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -143,7 +143,7 @@ class CorrectBindsUsageDetectorTest {
 
                         @Binds fun bindsPizzaMaker(impl: NotAPizzaMaker): PizzaMaker
                     }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -157,7 +157,7 @@ class CorrectBindsUsageDetectorTest {
                         @Binds fun bindsPizzaMaker(impl: NotAPizzaMaker): PizzaMaker
                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
     }
@@ -178,7 +178,7 @@ class CorrectBindsUsageDetectorTest {
 
                         @Binds fun PizzaMakerImpl.bindPizzaMaker(): PizzaMaker
                     }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -204,7 +204,7 @@ class CorrectBindsUsageDetectorTest {
 
                         @Binds fun NotPizzaMaker.bindPizzaMaker(): PizzaMaker
                     }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -218,7 +218,7 @@ class CorrectBindsUsageDetectorTest {
                         @Binds fun NotPizzaMaker.bindPizzaMaker(): PizzaMaker
                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
     }
@@ -239,7 +239,7 @@ class CorrectBindsUsageDetectorTest {
 
                         @Binds fun bindPizzaMaker(): PizzaMaker = PizzaMakerImpl()
                     }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -251,7 +251,7 @@ class CorrectBindsUsageDetectorTest {
                         @Binds fun bindPizzaMaker(): PizzaMaker = PizzaMakerImpl()
                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
     }
@@ -274,7 +274,7 @@ class CorrectBindsUsageDetectorTest {
                             return PizzaMakerImpl();
                         }
                     }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -286,7 +286,7 @@ class CorrectBindsUsageDetectorTest {
                         @Binds PizzaMaker bindPizzaMaker() {
                         ^
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
     }
@@ -310,7 +310,7 @@ class CorrectBindsUsageDetectorTest {
 
                         @Binds fun bindsRepository(impl: InMemoryRepository)
                     }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -329,7 +329,7 @@ class CorrectBindsUsageDetectorTest {
                     @Binds fun bindsRepository(impl: InMemoryRepository)
                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                 2 errors, 0 warnings
-            """
+            """,
             )
             .expectErrorCount(2)
     }
@@ -349,7 +349,7 @@ class CorrectBindsUsageDetectorTest {
                     interface MyModule {
                         @Binds Void bindsRepository(InMemoryRepository impl);
                     }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -363,7 +363,7 @@ class CorrectBindsUsageDetectorTest {
                     @Binds Void bindsRepository(InMemoryRepository impl);
                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                 1 errors, 0 warnings
-            """
+            """,
             )
             .expectErrorCount(1)
     }

@@ -23,7 +23,7 @@ class MissingAndroidEntryPointDetectorTest {
                 "android.content.ContentProvider",
                 "android.content.BroadcastReceiver",
                 "androidx.fragment.app.Fragment",
-            ]
+            ],
     )
     lateinit var androidEntryPoint: String
 
@@ -42,7 +42,7 @@ class MissingAndroidEntryPointDetectorTest {
 
                 class $className {}
 
-                """
+                """,
                     )
                     .indented(),
                 TestFiles.java(
@@ -57,7 +57,7 @@ class MissingAndroidEntryPointDetectorTest {
                 class AndroidX$className extends $className {
                     @Inject String myString;
                 }
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -102,7 +102,7 @@ class MissingAndroidEntryPointDetectorTest {
 
                 class $className {}
 
-                """
+                """,
                     )
                     .indented(),
                 TestFiles.java(
@@ -116,7 +116,7 @@ class MissingAndroidEntryPointDetectorTest {
                 class AndroidX$className extends $className {
                     @Inject String myString;
                 }
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -142,7 +142,7 @@ class MissingAndroidEntryPointDetectorTest {
 
                 class $className
 
-                """
+                """,
                     )
                     .indented(),
                 TestFiles.kotlin(
@@ -157,7 +157,7 @@ class MissingAndroidEntryPointDetectorTest {
                 class AndroidX$className: $className {
                     @Inject lateinit var string: String
                 }
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -202,7 +202,7 @@ class MissingAndroidEntryPointDetectorTest {
 
                 class $className
 
-                """
+                """,
                     )
                     .indented(),
                 TestFiles.kotlin(
@@ -216,7 +216,7 @@ class MissingAndroidEntryPointDetectorTest {
                     @Inject
                     lateinit var something: String
                 }
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -241,7 +241,7 @@ class MissingAndroidEntryPointDetectorTest {
 
                 class $className
 
-                """
+                """,
                     )
                     .indented(),
                 TestFiles.kotlin(
@@ -249,7 +249,7 @@ class MissingAndroidEntryPointDetectorTest {
                 package androidx
 
                 class AndroidX$className : $className
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -273,7 +273,7 @@ class MissingAndroidEntryPointDetectorTest {
 
                 class $className {}
 
-                """
+                """,
                     )
                     .indented(),
                 TestFiles.java(
@@ -281,7 +281,7 @@ class MissingAndroidEntryPointDetectorTest {
                 package androidx;
 
                 class AndroidX$className extends $className {}
-                    """
+                    """,
                     )
                     .indented(),
             )

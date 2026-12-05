@@ -20,7 +20,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
 
                     @EntryPoint
                     interface MyEntryPoint
-                """
+                """,
                 ),
             )
             .issues(EntryPointMustBeAnInterfaceDetector.ISSUE)
@@ -40,7 +40,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
 
                     @EntryPoint
                     interface MyEntryPoint {}
-                """
+                """,
                 ),
             )
             .issues(EntryPointMustBeAnInterfaceDetector.ISSUE)
@@ -60,7 +60,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
 
                     @EntryPoint
                     abstract class MyEntryPoint
-                """
+                """,
                     )
                     .indented(),
             )
@@ -74,7 +74,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                     @EntryPoint
                     ^
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -84,7 +84,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                     - abstract class MyEntryPoint
                     @@ -5 +4
                     + interface MyEntryPoint
-                """
+                """,
             )
     }
 
@@ -99,7 +99,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
 
                     @EntryPoint
                     abstract class MyEntryPoint {}
-                """
+                """,
                     )
                     .indented(),
             )
@@ -113,7 +113,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                     @EntryPoint
                     ^
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -123,7 +123,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                 - abstract class MyEntryPoint {}
                 @@ -5 +4
                 + interface MyEntryPoint {}
-            """
+            """,
             )
     }
 
@@ -138,7 +138,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
 
                     @EntryPoint
                     class MyEntryPoint
-                """
+                """,
                     )
                     .indented(),
             )
@@ -152,7 +152,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                     @EntryPoint
                     ^
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -162,7 +162,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                 - class MyEntryPoint
                 @@ -5 +4
                 + interface MyEntryPoint
-            """
+            """,
             )
     }
 
@@ -177,7 +177,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
 
                     @EntryPoint
                     class MyEntryPoint {}
-                """
+                """,
                     )
                     .indented(),
             )
@@ -191,7 +191,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                     @EntryPoint
                     ^
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -201,7 +201,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                 - class MyEntryPoint {}
                 @@ -5 +4
                 + interface MyEntryPoint {}
-            """
+            """,
             )
     }
 
@@ -216,7 +216,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
 
                     @EntryPoint
                     object MyEntryPoint
-                """
+                """,
                     )
                     .indented(),
             )
@@ -230,7 +230,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                     @EntryPoint
                     ^
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -240,7 +240,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                 - object MyEntryPoint
                 @@ -5 +4
                 + interface MyEntryPoint
-            """
+            """,
             )
     }
 
@@ -255,7 +255,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
 
                     @EntryPoint
                     enum class MyEntryPoint
-                """
+                """,
                     )
                     .indented(),
             )
@@ -269,7 +269,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                     @EntryPoint
                     ^
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -279,7 +279,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                 - enum class MyEntryPoint
                 @@ -5 +4
                 + interface MyEntryPoint
-            """
+            """,
             )
     }
 
@@ -294,7 +294,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
 
                     @EntryPoint
                     enum MyEntryPoint {}
-                """
+                """,
                     )
                     .indented(),
             )
@@ -308,7 +308,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                     @EntryPoint
                     ^
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -318,7 +318,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                     - enum MyEntryPoint {}
                     @@ -5 +4
                     + interface MyEntryPoint {}
-                """
+                """,
             )
     }
 
@@ -333,7 +333,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
 
                     @EntryPoint
                     data class MyEntryPoint
-                """
+                """,
                     )
                     .indented(),
             )
@@ -347,7 +347,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                     @EntryPoint
                     ^
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -357,7 +357,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                 - data class MyEntryPoint
                 @@ -5 +4
                 + interface MyEntryPoint
-            """
+            """,
             )
     }
 
@@ -372,7 +372,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
 
                     @EntryPoint
                     sealed class MyEntryPoint
-                """
+                """,
                     )
                     .indented(),
             )
@@ -386,7 +386,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                     @EntryPoint
                     ^
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -396,7 +396,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                 - sealed class MyEntryPoint
                 @@ -5 +4
                 + interface MyEntryPoint
-            """
+            """,
             )
     }
 
@@ -411,7 +411,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
 
                     @EntryPoint
                     annotation class MyEntryPoint
-                """
+                """,
                     )
                     .indented(),
             )
@@ -425,7 +425,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                     @EntryPoint
                     ^
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -435,7 +435,7 @@ class EntryPointMustBeAnInterfaceDetectorTest {
                 - annotation class MyEntryPoint
                 @@ -5 +4
                 + interface MyEntryPoint
-            """
+            """,
             )
     }
 }

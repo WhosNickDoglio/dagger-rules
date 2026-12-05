@@ -33,7 +33,7 @@ class ComponentMustBeAbstractDetectorTest {
 
                     @${componentAnnotation.substringAfterLast(".")}
                     abstract class MyComponent
-                """
+                """,
                     )
                     .indented(),
             )
@@ -53,7 +53,7 @@ class ComponentMustBeAbstractDetectorTest {
 
                     @${componentAnnotation.substringAfterLast(".")}
                     abstract class MyComponent {}
-                """
+                """,
                     )
                     .indented(),
             )
@@ -73,7 +73,7 @@ class ComponentMustBeAbstractDetectorTest {
 
                     @${componentAnnotation.substringAfterLast(".")}
                     interface MyComponent
-                """
+                """,
                     )
                     .indented(),
             )
@@ -93,7 +93,7 @@ class ComponentMustBeAbstractDetectorTest {
 
                     @${componentAnnotation.substringAfterLast(".")}
                     interface MyComponent {}
-                """
+                """,
                     )
                     .indented(),
             )
@@ -113,7 +113,7 @@ class ComponentMustBeAbstractDetectorTest {
 
                     @${componentAnnotation.substringAfterLast(".")}
                     class MyComponent {}
-                """
+                """,
                     )
                     .indented(),
             )
@@ -127,7 +127,7 @@ class ComponentMustBeAbstractDetectorTest {
                     @${componentAnnotation.substringAfterLast(".")}
                     ^
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -136,7 +136,7 @@ class ComponentMustBeAbstractDetectorTest {
                 @@ -4 +4
                 - class MyComponent {}
                 + interface MyComponent {}
-                """
+                """,
             )
     }
 
@@ -151,7 +151,7 @@ class ComponentMustBeAbstractDetectorTest {
 
                     @${componentAnnotation.substringAfterLast(".")}
                     class MyComponent
-                """
+                """,
                     )
                     .indented(),
             )
@@ -165,7 +165,7 @@ class ComponentMustBeAbstractDetectorTest {
                     @${componentAnnotation.substringAfterLast(".")}
                     ^
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -174,7 +174,7 @@ class ComponentMustBeAbstractDetectorTest {
                 @@ -4 +4
                 - class MyComponent
                 + interface MyComponent
-                """
+                """,
             )
     }
 }

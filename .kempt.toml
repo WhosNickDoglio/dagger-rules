@@ -1,0 +1,13 @@
+# kempt configuration: https://github.com/ZacSweers/kempt
+# Run `kempt --help` to see all options.
+
+[ktfmt]
+version = "0.65.1"
+style = "kotlinlang"
+
+[gradle-dependencies-sorter]
+version = "0.21.0"
+insert-blank-lines = true
+
+[hook]
+mode = "format"   # format | check

@@ -20,13 +20,11 @@ plugins {
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.lint) apply false
     alias(libs.plugins.publish) apply false
-    alias(libs.plugins.sortDependencies) apply false
-    alias(libs.plugins.ktfmt) apply false
 }
 
 doctor {
     javaHome {
-        failOnError = false 
+        failOnError = false
     }
 }
 

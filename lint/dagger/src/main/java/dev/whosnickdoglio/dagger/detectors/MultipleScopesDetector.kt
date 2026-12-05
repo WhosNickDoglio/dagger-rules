@@ -60,7 +60,7 @@ internal class MultipleScopesDetector : Detector(), SourceCodeScanner {
                 incident =
                     Incident(context)
                         .location(location)
-                        .message(ISSUE.getExplanation(TextFormat.RAW))
+                        .message(ISSUE.getExplanation(TextFormat.RAW)),
             )
         }
     }

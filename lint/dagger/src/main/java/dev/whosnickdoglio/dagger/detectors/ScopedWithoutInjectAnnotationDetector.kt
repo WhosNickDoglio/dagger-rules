@@ -71,7 +71,7 @@ internal class ScopedWithoutInjectAnnotationDetector : Detector(), SourceCodeSca
                                             .text(annotation.asRenderString())
                                             .with("")
                                             .build(),
-                                )
+                                ),
                             )
                         }
                     }

@@ -15,7 +15,7 @@ class MissingHiltViewModelAnnotationDetectorTest {
                 """
                         package androidx.lifecycle
                         class ViewModel
-                    """
+                    """,
             )
             .indented()
 
@@ -34,7 +34,7 @@ class MissingHiltViewModelAnnotationDetectorTest {
                 class MyViewModel @Inject constructor(
                     private val something: String
                 ) : ViewModel()
-            """
+            """,
                     )
                     .indented(),
             )
@@ -48,7 +48,7 @@ class MissingHiltViewModelAnnotationDetectorTest {
                     class MyViewModel @Inject constructor(
                           ~~~~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -56,7 +56,7 @@ class MissingHiltViewModelAnnotationDetectorTest {
                     Fix for src/MyViewModel.kt line 4: Add HiltViewModel annotation:
                     @@ -4 +4
                     + @dagger.hilt.android.lifecycle.HiltViewModel
-                """
+                """,
             )
     }
 
@@ -81,7 +81,7 @@ class MissingHiltViewModelAnnotationDetectorTest {
                         this.something = something;
                     }
                 }
-            """
+            """,
                     )
                     .indented(),
             )
@@ -95,7 +95,7 @@ class MissingHiltViewModelAnnotationDetectorTest {
                     class MyViewModel extends ViewModel {
                           ~~~~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -103,7 +103,7 @@ class MissingHiltViewModelAnnotationDetectorTest {
                     Fix for src/MyViewModel.java line 4: Add HiltViewModel annotation:
                     @@ -4 +4
                     + @dagger.hilt.android.lifecycle.HiltViewModel
-                """
+                """,
             )
     }
 
@@ -118,7 +118,7 @@ class MissingHiltViewModelAnnotationDetectorTest {
                 import androidx.lifecycle.ViewModel
 
                 class MyViewModel : ViewModel()
-            """
+            """,
                     )
                     .indented(),
             )
@@ -139,7 +139,7 @@ class MissingHiltViewModelAnnotationDetectorTest {
                 import androidx.lifecycle.ViewModel;
 
                 class MyViewModel extends ViewModel {}
-            """
+            """,
                     )
                     .indented(),
             )
@@ -164,7 +164,7 @@ class MissingHiltViewModelAnnotationDetectorTest {
 
                 @${HILT_VIEW_MODEL.substringAfterLast(".")}
                 class MyViewModel @Inject constructor() : ViewModel()
-            """
+            """,
                     )
                     .indented(),
             )
@@ -187,7 +187,7 @@ class MissingHiltViewModelAnnotationDetectorTest {
 
                 @${HILT_VIEW_MODEL.substringAfterLast(".")}
                 class MyViewModel extends ViewModel {}
-            """
+            """,
                     )
                     .indented(),
             )
@@ -212,7 +212,7 @@ class MissingHiltViewModelAnnotationDetectorTest {
 
                 @${HILT_VIEW_MODEL.substringAfterLast(".")}
                 class MyViewModel @Inject constructor() : ViewModel()
-            """
+            """,
                     )
                     .indented(),
             )
@@ -241,7 +241,7 @@ class MissingHiltViewModelAnnotationDetectorTest {
                     @Inject
                     public MyViewModel() {}
                 }
-            """
+            """,
                     )
                     .indented(),
             )

@@ -12,7 +12,7 @@ val hiltAnnotations =
 
     annotation class AndroidEntryPoint
     annotation class HiltAndroidApp
-"""
+""",
             )
             .indented(),
         TestFiles.kotlin(
@@ -20,7 +20,7 @@ val hiltAnnotations =
             package dagger.hilt.android.lifecycle
 
             annotation class HiltViewModel
-        """
+        """,
         ),
         TestFiles.kotlin(
             """
@@ -28,6 +28,6 @@ val hiltAnnotations =
 
             annotation class InstallIn
             annotation class EntryPoint
-        """
+        """,
         ),
     )

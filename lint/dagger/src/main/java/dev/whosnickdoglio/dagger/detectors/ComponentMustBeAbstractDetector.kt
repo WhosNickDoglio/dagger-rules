@@ -55,7 +55,7 @@ internal class ComponentMustBeAbstractDetector : Detector(), SourceCodeScanner {
                                         .pattern(oldClassPattern.toString())
                                         .with("interface")
                                         .build(),
-                            )
+                            ),
                         )
                     }
                 }

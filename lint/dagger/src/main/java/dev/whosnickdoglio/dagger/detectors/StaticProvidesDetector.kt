@@ -48,7 +48,7 @@ internal class StaticProvidesDetector : Detector(), SourceCodeScanner {
                     scope = method,
                     location = context.getNameLocation(method),
                     message = ISSUE.getExplanation(TextFormat.TEXT),
-                )
+                ),
             )
         }
     }
@@ -63,7 +63,7 @@ internal class StaticProvidesDetector : Detector(), SourceCodeScanner {
                     scope = method,
                     location = context.getLocation(method),
                     message = ISSUE.getExplanation(TextFormat.TEXT),
-                )
+                ),
             )
         }
     }

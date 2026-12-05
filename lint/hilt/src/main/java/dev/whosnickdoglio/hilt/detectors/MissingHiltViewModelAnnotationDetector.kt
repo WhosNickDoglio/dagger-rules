@@ -47,12 +47,12 @@ internal class MissingHiltViewModelAnnotationDetector : Detector(), SourceCodeSc
                             .fix(
                                 fix()
                                     .name(
-                                        "Add ${HILT_VIEW_MODEL.substringAfterLast(".")} annotation"
+                                        "Add ${HILT_VIEW_MODEL.substringAfterLast(".")} annotation",
                                     )
                                     .annotate(HILT_VIEW_MODEL, context, clazz)
                                     .range(context.getLocation(node.sourcePsi))
-                                    .build()
-                            )
+                                    .build(),
+                            ),
                     )
                 } else if (
                     isViewModelSubclass &&
@@ -63,9 +63,9 @@ internal class MissingHiltViewModelAnnotationDetector : Detector(), SourceCodeSc
                         Incident(context, ISSUE_UNNECESSARY_ANNOTATION)
                             .location(context.getNameLocation(clazz))
                             .message(
-                                "This class is missing the `@${HILT_VIEW_MODEL.substringAfterLast(".")}`"
+                                "This class is missing the `@${HILT_VIEW_MODEL.substringAfterLast(".")}`",
                             )
-                            .fix(null)
+                            .fix(null),
                     )
                 }
             }

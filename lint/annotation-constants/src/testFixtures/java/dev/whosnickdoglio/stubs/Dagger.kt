@@ -16,7 +16,7 @@ public val daggerAnnotations: TestFile =
         annotation class Multibinds
         annotation class Component
         annotation class Subcomponent
-    """
+    """,
     )
 
 public val daggerMultibindingAnnotations: TestFile =
@@ -28,7 +28,7 @@ public val daggerMultibindingAnnotations: TestFile =
     annotation class IntoSet
     annotation class StringKey(val key: String)
     annotation class IntKey(val key: Int)
-"""
+""",
     )
 
 public val daggerAssistedAnnotations: TestFile =
@@ -39,7 +39,7 @@ public val daggerAssistedAnnotations: TestFile =
     annotation class Assisted
     annotation class AssistedFactory
     annotation class AssistedInject
-"""
+""",
     )
 
 public val javaxAnnotations: TestFile =
@@ -49,5 +49,5 @@ public val javaxAnnotations: TestFile =
 
     annotation class Inject
     annotation class Scope
-"""
+""",
     )

@@ -26,7 +26,7 @@ class StaticProvidesDetectorTest {
                         @Provides fun myString(): String = "Hello World"
                         @Provides fun myInt(): Int = 1
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -53,7 +53,7 @@ class StaticProvidesDetectorTest {
                         @Provides fun myString(): String = "Hello World"
                         @Provides fun myInt(): Int = 1
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -72,7 +72,7 @@ class StaticProvidesDetectorTest {
                             @Provides fun myInt(): Int = 1
                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     0 errors, 2 warnings
-                """
+                """,
             )
             .expectWarningCount(2)
     }
@@ -102,7 +102,7 @@ class StaticProvidesDetectorTest {
                         @Provides fun myInt(): Int = 1
                     }
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -137,7 +137,7 @@ class StaticProvidesDetectorTest {
                             return 100L;
                         }
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -172,7 +172,7 @@ class StaticProvidesDetectorTest {
                         }
 
                 }
-                """
+                """,
                     )
                     .indented(),
             )
@@ -191,7 +191,7 @@ class StaticProvidesDetectorTest {
                             public Long myLong() {
                                         ~~~~~~
                     0 errors, 2 warnings
-                """
+                """,
             )
             .expectWarningCount(2)
     }

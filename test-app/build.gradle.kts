@@ -10,13 +10,6 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.detekt)
-    alias(libs.plugins.sortDependencies)
-    alias(libs.plugins.ktfmt)
-}
-
-ktfmt {
-    kotlinLangStyle()
-    removeUnusedImports = true
 }
 
 kotlin {

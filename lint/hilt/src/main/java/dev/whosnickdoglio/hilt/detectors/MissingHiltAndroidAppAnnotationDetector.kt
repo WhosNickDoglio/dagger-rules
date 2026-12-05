@@ -36,12 +36,12 @@ internal class MissingHiltAndroidAppAnnotationDetector : Detector(), SourceCodeS
                             .fix(
                                 fix()
                                     .name(
-                                        "Add ${HILT_ANDROID_APP.substringAfterLast(".")} annotation"
+                                        "Add ${HILT_ANDROID_APP.substringAfterLast(".")} annotation",
                                     )
                                     .annotate(HILT_ANDROID_APP, context, node.sourcePsi)
                                     .autoFix(robot = true, independent = true)
-                                    .build()
-                            )
+                                    .build(),
+                            ),
                     )
                 }
             }

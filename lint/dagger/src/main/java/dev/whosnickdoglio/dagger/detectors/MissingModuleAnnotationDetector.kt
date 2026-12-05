@@ -60,7 +60,7 @@ internal class MissingModuleAnnotationDetector : Detector(), SourceCodeScanner {
                                         .annotate(MODULE, context, node.sourcePsi)
                                         .autoFix(robot = true, independent = true)
                                         .build(),
-                            )
+                            ),
                         )
                     }
                 }

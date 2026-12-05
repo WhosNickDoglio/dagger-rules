@@ -24,7 +24,7 @@ class MissingInstallInDetectorTest {
                     @Provides fun provideMyThing(): String = "Hello World"
                     @Provides fun provideMyOtherThing(): Int = 1
                 }
-            """
+            """,
                     )
                     .indented(),
             )
@@ -38,7 +38,7 @@ class MissingInstallInDetectorTest {
                     class MyModule {
                           ~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -67,7 +67,7 @@ class MissingInstallInDetectorTest {
                 Fix for src/MyModule.kt line 5: Install in the ViewWithFragmentComponent :
                 @@ -4 +4
                 + @dagger.hilt.InstallIn(dagger.hilt.android.components.ViewWithFragmentComponent::class)
-            """
+            """,
             )
     }
 
@@ -89,7 +89,7 @@ class MissingInstallInDetectorTest {
                     @Provides fun provideMyThing(): String = "Hello World"
                     @Provides fun provideMyOtherThing(): Int = 1
                 }
-            """
+            """,
                     )
                     .indented(),
             )
@@ -121,7 +121,7 @@ class MissingInstallInDetectorTest {
                     @Binds fun bindsPizza(impl: PizzaMakerImpl): PizzaMaker
                     @Binds fun bindsRepository(impl: SqlRepository): Repository
                 }
-            """
+            """,
                     )
                     .indented(),
             )
@@ -135,7 +135,7 @@ class MissingInstallInDetectorTest {
                     interface MyModule {
                               ~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -164,7 +164,7 @@ class MissingInstallInDetectorTest {
                 Fix for src/PizzaMaker.kt line 12: Install in the ViewWithFragmentComponent :
                 @@ -11 +11
                 + @dagger.hilt.InstallIn(dagger.hilt.android.components.ViewWithFragmentComponent::class)
-            """
+            """,
             )
     }
 
@@ -188,7 +188,7 @@ class MissingInstallInDetectorTest {
                 interface MyModule {
                     @Binds fun bindsPizza(impl: PizzaMakerImpl): PizzaMaker
                 }
-            """
+            """,
                     )
                     .indented(),
             )
@@ -225,7 +225,7 @@ class MissingInstallInDetectorTest {
                     }
 
                 }
-            """
+            """,
                     )
                     .indented(),
             )
@@ -260,7 +260,7 @@ class MissingInstallInDetectorTest {
                     }
 
                 }
-            """
+            """,
                     )
                     .indented(),
             )
@@ -274,7 +274,7 @@ class MissingInstallInDetectorTest {
                     interface MyModule {
                               ~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -303,7 +303,7 @@ class MissingInstallInDetectorTest {
                 Fix for src/PizzaMaker.kt line 9: Install in the ViewWithFragmentComponent :
                 @@ -8 +8
                 + @dagger.hilt.InstallIn(dagger.hilt.android.components.ViewWithFragmentComponent::class)
-            """
+            """,
             )
     }
 
@@ -323,7 +323,7 @@ class MissingInstallInDetectorTest {
                         return "Hello World";
                     }
                 }
-            """
+            """,
                     )
                     .indented(),
             )
@@ -337,7 +337,7 @@ class MissingInstallInDetectorTest {
                     class MyModule {
                           ~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -366,7 +366,7 @@ class MissingInstallInDetectorTest {
                 Fix for src/MyModule.java line 5: Install in the ViewWithFragmentComponent :
                 @@ -4 +4
                 + @dagger.hilt.InstallIn(dagger.hilt.android.components.ViewWithFragmentComponent.class)
-            """
+            """,
             )
     }
 
@@ -389,7 +389,7 @@ class MissingInstallInDetectorTest {
                         return "Hello World";
                     }
                 }
-            """
+            """,
                     )
                     .indented(),
             )
@@ -418,7 +418,7 @@ class MissingInstallInDetectorTest {
                 interface MyModule {
                     @Binds PizzaMaker binds(PizzaMakerImpl impl);
                 }
-            """
+            """,
                     )
                     .indented(),
             )
@@ -432,7 +432,7 @@ class MissingInstallInDetectorTest {
                     interface MyModule {
                               ~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -461,7 +461,7 @@ class MissingInstallInDetectorTest {
                 Fix for src/PizzaMaker.java line 9: Install in the ViewWithFragmentComponent :
                 @@ -8 +8
                 + @dagger.hilt.InstallIn(dagger.hilt.android.components.ViewWithFragmentComponent.class)
-            """
+            """,
             )
     }
 
@@ -485,7 +485,7 @@ class MissingInstallInDetectorTest {
                 interface MyModule {
                     @Binds PizzaMaker binds(PizzaMakerImpl impl);
                 }
-            """
+            """,
                 ),
             )
             .issues(MissingInstallInDetector.ISSUE)
@@ -507,7 +507,7 @@ class MissingInstallInDetectorTest {
                     interface MyEntryPoint {
                         fun myString(): String
                     }
-            """
+            """,
                     )
                     .indented(),
             )
@@ -521,7 +521,7 @@ class MissingInstallInDetectorTest {
                     interface MyEntryPoint {
                               ~~~~~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -550,7 +550,7 @@ class MissingInstallInDetectorTest {
                 Fix for src/MyEntryPoint.kt line 4: Install in the ViewWithFragmentComponent :
                 @@ -3 +3
                 + @dagger.hilt.InstallIn(dagger.hilt.android.components.ViewWithFragmentComponent::class)
-            """
+            """,
             )
     }
 
@@ -567,7 +567,7 @@ class MissingInstallInDetectorTest {
                     interface MyEntryPoint {
                         String myString();
                     }
-            """
+            """,
                     )
                     .indented(),
             )
@@ -581,7 +581,7 @@ class MissingInstallInDetectorTest {
                     interface MyEntryPoint {
                               ~~~~~~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -610,7 +610,7 @@ class MissingInstallInDetectorTest {
                 Fix for src/MyEntryPoint.java line 4: Install in the ViewWithFragmentComponent :
                 @@ -3 +3
                 + @dagger.hilt.InstallIn(dagger.hilt.android.components.ViewWithFragmentComponent.class)
-            """
+            """,
             )
     }
 
@@ -629,7 +629,7 @@ class MissingInstallInDetectorTest {
                     interface MyEntryPoint {
                         fun myString(): String
                     }
-            """
+            """,
                 ),
             )
             .issues(MissingInstallInDetector.ISSUE)
@@ -653,7 +653,7 @@ class MissingInstallInDetectorTest {
                     interface MyEntryPoint {
                         String myString();
                     }
-            """
+            """,
                 ),
             )
             .issues(MissingInstallInDetector.ISSUE)
@@ -676,7 +676,7 @@ class MissingInstallInDetectorTest {
                     interface MyEntryPoint {
                         String myString();
                     }
-            """
+            """,
                     )
                     .indented(),
             )
@@ -695,7 +695,7 @@ class MissingInstallInDetectorTest {
                           ~~~~~~~~~~~~
                 1 errors, 0 warnings
 
-            """
+            """,
             )
             .expectErrorCount(1)
             .expectFixDiffs(
@@ -727,7 +727,7 @@ class MissingInstallInDetectorTest {
                 Fix for src/MyEntryPoint.java line 4: Install in the CustomComponent :
                 @@ -3 +3
                 + @dagger.hilt.InstallIn(dev.whosnickdoglio.hilt.CustomComponent.class)
-            """
+            """,
             )
     }
 }

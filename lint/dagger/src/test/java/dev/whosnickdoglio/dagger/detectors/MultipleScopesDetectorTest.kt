@@ -15,7 +15,7 @@ class MultipleScopesDetectorTest {
             import javax.inject.Scope
             @Scope annotation class MyScope
             @Scope annotation class MyOtherScope
-            """
+            """,
             )
             .indented()
 
@@ -32,7 +32,7 @@ class MultipleScopesDetectorTest {
                     @MyScope
                     @MyOtherScope
                     class MyClass @Inject constructor()
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -44,7 +44,7 @@ class MultipleScopesDetectorTest {
                 class MyClass @Inject constructor()
                       ~~~~~~~
                 1 errors, 0 warnings
-            """
+            """,
             )
             .expectErrorCount(1)
     }
@@ -61,7 +61,7 @@ class MultipleScopesDetectorTest {
 
                     @MyScope
                     class MyClass @Inject constructor()
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -81,7 +81,7 @@ class MultipleScopesDetectorTest {
                     import javax.inject.Inject
 
                     class MyClass @Inject constructor()
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -123,7 +123,7 @@ class MultipleScopesDetectorTest {
                            fun provide(): MyClass = MyClass()
                        }
                     }
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -138,7 +138,7 @@ class MultipleScopesDetectorTest {
                            fun provide(): MyClass = MyClass()
                                ~~~~~~~
                     2 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(2)
     }
@@ -173,7 +173,7 @@ class MultipleScopesDetectorTest {
                            fun provide(): MyClass = MyClass()
                        }
                     }
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -211,7 +211,7 @@ class MultipleScopesDetectorTest {
                            fun provide(): MyClass = MyClass()
                        }
                     }
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -236,7 +236,7 @@ class MultipleScopesDetectorTest {
                     class MyClass {
                         @Inject MyClass() {}
                     }
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -248,7 +248,7 @@ class MultipleScopesDetectorTest {
                     class MyClass {
                           ~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
     }
@@ -267,7 +267,7 @@ class MultipleScopesDetectorTest {
                     class MyClass {
                         @Inject MyClass() {}
                     }
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -289,7 +289,7 @@ class MultipleScopesDetectorTest {
                    class MyClass {
                         @Inject MyClass() {}
                     }
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -322,7 +322,7 @@ class MultipleScopesDetectorTest {
                                 return MyClass;
                            }
                     }
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -334,7 +334,7 @@ class MultipleScopesDetectorTest {
                            MyClass provide() {
                                    ~~~~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
     }
@@ -363,7 +363,7 @@ class MultipleScopesDetectorTest {
                         @Binds
                         MyInterface bind(MyClass impl);
                     }
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -375,7 +375,7 @@ class MultipleScopesDetectorTest {
                         MyInterface bind(MyClass impl);
                                     ~~~~
                     1 errors, 0 warnings
-                """
+                """,
             )
             .expectErrorCount(1)
     }
@@ -402,7 +402,7 @@ class MultipleScopesDetectorTest {
                                 return MyClass;
                            }
                     }
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -435,7 +435,7 @@ class MultipleScopesDetectorTest {
                         @Binds
                         MyInterface bind(MyClass impl);
                     }
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -465,7 +465,7 @@ class MultipleScopesDetectorTest {
                                 return MyClass;
                            }
                     }
-                    """
+                    """,
                     )
                     .indented(),
             )
@@ -496,7 +496,7 @@ class MultipleScopesDetectorTest {
                         @Binds
                         MyInterface bind(MyClass impl);
                     }
-                    """
+                    """,
                     )
                     .indented(),
             )

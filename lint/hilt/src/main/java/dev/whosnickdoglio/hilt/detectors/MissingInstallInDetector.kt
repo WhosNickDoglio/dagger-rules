@@ -61,8 +61,8 @@ internal class MissingInstallInDetector : Detector(), SourceCodeScanner {
                                                 quickFixes(context, psi).forEach { fix -> add(fix) }
                                             }
                                         }
-                                        .build()
-                                )
+                                        .build(),
+                                ),
                         )
                     }
                 }
