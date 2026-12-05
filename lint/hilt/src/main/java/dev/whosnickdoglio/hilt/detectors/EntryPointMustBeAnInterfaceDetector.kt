@@ -22,8 +22,7 @@ import org.jetbrains.uast.UElement
 
 internal class EntryPointMustBeAnInterfaceDetector : Detector(), SourceCodeScanner {
     private val oldClassPattern =
-        ("(object|abstract\\s+class|enum\\s+class|annotation\\s+class|" +
-                "sealed\\s+class|data\\s+class|enum|class)")
+        ("""(object|abstract\s+class|enum\s+class|annotation\s+class|sealed\s+class|data\s+class|enum|class)""")
             .toRegex()
 
     override fun getApplicableUastTypes(): List<Class<out UElement>> =

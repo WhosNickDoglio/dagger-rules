@@ -29,7 +29,7 @@ import org.jetbrains.uast.UElement
  */
 internal class ComponentMustBeAbstractDetector : Detector(), SourceCodeScanner {
     private val oldClassPattern =
-        "(object|enum\\s+class|annotation\\s+class|sealed\\s+class|data\\s+class|enum|class)"
+        """(object|enum\s+class|annotation\s+class|sealed\s+class|data\s+class|enum|class)"""
             .toRegex()
 
     override fun getApplicableUastTypes(): List<Class<out UElement>> =

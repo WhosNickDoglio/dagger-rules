@@ -56,7 +56,11 @@ tasks.withType<KotlinCompile>().configureEach {
     }
 }
 
-tasks.withType<Detekt>().configureEach { jvmTarget = "22" }
+// https://github.com/google/ksp/issues/3328
+tasks.withType<Detekt>().configureEach {
+    val ksp = "ksp${name.removePrefix("detekt")}Kotlin"
+    dependsOn(tasks.named { it == ksp })
+}
 
 dependencies {
     implementation(libs.androidx.activity)
