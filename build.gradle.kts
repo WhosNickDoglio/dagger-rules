@@ -11,7 +11,6 @@ buildscript {
 plugins {
     alias(libs.plugins.detekt)
     alias(libs.plugins.dependencyAnalysis)
-    alias(libs.plugins.doctor)
     alias(libs.plugins.auto) apply false
     alias(libs.plugins.android.app) apply false
     alias(libs.plugins.hilt) apply false
@@ -20,12 +19,6 @@ plugins {
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.lint) apply false
     alias(libs.plugins.publish) apply false
-}
-
-doctor {
-    javaHome {
-        failOnError = false
-    }
 }
 
 // https://docs.gradle.org/8.9/userguide/gradle_daemon.html#daemon_jvm_criteria
