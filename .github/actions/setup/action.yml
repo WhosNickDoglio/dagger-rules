@@ -7,11 +7,11 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - name: set up JDK 26
+    - name: set up JDK 27
       uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         distribution: 'zulu'
-        java-version: '26'
+        java-version: '27'
     - name: Set up jemalloc
       uses: kaeawc/setup-jemalloc@7ad993d113652a2d8e5f3ed74aece06d3ff3b7eb # v0.1.1
     - name: Setup Gradle

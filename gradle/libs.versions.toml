@@ -6,7 +6,7 @@ kotlin = "2.5.0"
 lint = "32.5.3"
 detekt = "2.0.0-alpha.6"
 kover = "0.9.11"
-jdk = "26"
+jdk = "27"
 jdkTarget = "17"
 dagger = "2.61"
 
