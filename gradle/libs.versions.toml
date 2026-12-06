@@ -12,7 +12,7 @@ dagger = "2.61"
 
 [plugins]
 auto = { id = "com.fueledbycaffeine.autoservice", version = "0.1.5" }
-convention-kotlin = { id = "dev.whosnickdoglio.convention.kotlin", version = "0.5.0" }
+convention-kotlin = { id = "dev.whosnickdoglio.convention.kotlin", version = "0.6.0" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 lint = { id = "com.android.lint", version.ref = "agp" }
 android-app = { id = "com.android.application", version.ref = "agp" }
