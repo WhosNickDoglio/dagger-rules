@@ -11,7 +11,7 @@ jdkTarget = "17"
 dagger = "2.61"
 
 [plugins]
-auto = { id = "com.fueledbycaffeine.autoservice", version = "0.1.5" }
+auto = { id = "com.fueledbycaffeine.autoservice", version = "0.1.6" }
 convention-kotlin = { id = "dev.whosnickdoglio.convention.kotlin", version = "0.6.0" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 lint = { id = "com.android.lint", version.ref = "agp" }
