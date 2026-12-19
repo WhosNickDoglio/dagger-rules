@@ -37,7 +37,7 @@ detekt-test = { module = "dev.detekt:detekt-test", version.ref = "detekt" }
 
 androidx-core = { module = "androidx.core:core-ktx", version = "1.20.0" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version = "1.8.0" }
-androidx-activity = { module = "androidx.activity:activity", version = "1.13.0" }
+androidx-activity = { module = "androidx.activity:activity", version = "1.13.1" }
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "dagger" }
 hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "dagger" }
 
